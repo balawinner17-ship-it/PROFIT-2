@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCash - Ammie Dela Cruz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            max-width: 400px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 70px;
+            overflow-x: hidden;
+        }
+        
+        .device-status-bar {
+            background-color: #000;
+            color: white;
+            padding: 5px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            max-width: 400px;
+            z-index: 1000;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #0033a0, #0070ba);
+            color: white;
+            padding: 12px 15px 15px;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            margin-top: 30px;
+        }
+        
+        .greeting {
+            font-size: 20px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .wallet-section {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0 8px;
+        }
+        
+        .wallet-option {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .wallet-icon {
+            background-color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 6px;
+            color: #0033a0;
+            font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .wallet-text {
+            font-size: 11px;
+            color: white;
+        }
+        
+        .balance-section {
+            background-color: white;
+            margin: 15px;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .balance-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+        
+        .balance-amount {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0033a0;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .withdraw-btn {
+            background-color: #0033a0;
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            flex: 1;
+            margin-right: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .reinvest-btn {
+            background-color: #e8f0fe;
+            color: #0033a0;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            flex: 1;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 15px;
+        }
+        
+        .action-item {
+            text-align: center;
+        }
+        
+        .action-icon {
+            background-color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            color: #0033a0;
+            font-size: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .action-text {
+            font-size: 12px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 15px 10px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .view-all {
+            font-size: 14px;
+            color: #0033a0;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 15px;
+        }
+        
+        .service-item {
+            text-align: center;
+        }
+        
+        .service-icon {
+            background-color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            color: #0033a0;
+            font-size: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-text {
+            font-size: 12px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px;
+            max-width: 400px;
+            margin: 0 auto;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+        
+        .nav-item {
+            text-align: center;
+            color: #666;
+            flex: 1;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .nav-text {
+            font-size: 12px;
+        }
+        
+        .active {
+            color: #0033a0;
+        }
+        
+        /* Withdrawal Page Styles */
+        .withdrawal-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: white;
+            z-index: 1001;
+            padding: 20px;
+            text-align: center;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .withdrawal-icon {
+            font-size: 64px;
+            color: #ff3b30;
+            margin-bottom: 20px;
+        }
+        
+        .withdrawal-message {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            line-height: 1.5;
+        }
+        
+        .back-btn {
+            background-color: #0033a0;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            width: 100%;
+            position: relative;
+        }
+        
+        .back-button {
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+            color: #0033a0;
+        }
+        
+        .page-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #0033a0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Device Status Bar -->
+    <div class="device-status-bar">
+        <span id="current-time">2:51</span>
+        <span></span>
+        <span><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-full"></i></span>
+    </div>
+    
+    <!-- Main Dashboard -->
+    <div class="header">
+        <div class="greeting">Hello, Ammie Dela Cruz!</div>
+        
+        <div class="wallet-section">
+            <div class="wallet-option">
+                <div class="wallet-icon">
+                    <i class="fas fa-piggy-bank"></i>
+                </div>
+                <div class="wallet-text">Save</div>
+            </div>
+            <div class="wallet-option">
+                <div class="wallet-icon">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <div class="wallet-text">Borrow</div>
+            </div>
+            <div class="wallet-option">
+                <div class="wallet-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="wallet-text">Grow</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="balance-section">
+        <div class="balance-label">AVAILABLE BALANCE</div>
+        <div class="balance-amount">₱550,000.00</div>
+        
+        <div class="action-buttons">
+            <button class="withdraw-btn" onclick="showWithdrawalPage()">Withdraw</button>
+            <button class="reinvest-btn">Re Invest</button>
+        </div>
+        
+        <div class="actions-grid">
+            <div class="action-item">
+                <div class="action-icon">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+                <div class="action-text">Send</div>
+            </div>
+            <div class="action-item">
+                <div class="action-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="action-text">Load</div>
+            </div>
+            <div class="action-item">
+                <div class="action-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <div class="action-text">Transfer</div>
+            </div>
+            <div class="action-item">
+                <div class="action-icon">
+                    <i class="fas fa-file-invoice"></i>
+                </div>
+                <div class="action-text">Bills</div>
+            </div>
+            <div class="action-item">
+                <div class="action-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <div class="action-text">Ginvest</div>
+            </div>
+            <div class="action-item">
+                <div class="action-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <div class="action-text">Cards</div>
+            </div>
+            <div class="action-item">
+                <div class="action-icon">
+                    <i class="fas fa-wave-square"></i>
+                </div>
+                <div class="action-text">Tap to Pay</div>
+            </div>
+            <div class="action-item">
+                <div class="action-icon">
+                    <i class="fas fa-bus"></i>
+                </div>
+                <div class="action-text">Commute</div>
+            </div>
+            <div class="action-item">
+                <div class="action-icon">
+                    <i class="fas fa-qrcode"></i>
+                </div>
+                <div class="action-text">QR Code</div>
+            </div>
+            <div class="action-item">
+                <div class="action-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <div class="action-text">Shop</div>
+            </div>
+            <div class="action-item">
+                <div class="action-icon">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <div class="action-text">Vouchers</div>
+            </div>
+            <div class="action-item">
+                <div class="action-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="action-text">Games</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section-header">
+        <div class="section-title">Explore the App</div>
+        <div class="view-all">View All <i class="fas fa-chevron-right"></i></div>
+    </div>
+    
+    <div class="services-grid">
+        <div class="service-item">
+            <div class="service-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="service-text">Ginsure</div>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">
+                <i class="fas fa-gift"></i>
+            </div>
+            <div class="service-text">A+ Rewards</div>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <div class="service-text">Food Hub</div>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">
+                <i class="fas fa-plane"></i>
+            </div>
+            <div class="service-text">Travel</div>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">
+                <i class="fas fa-tree"></i>
+            </div>
+            <div class="service-text">GForest</div>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">
+                <i class="fas fa-film"></i>
+            </div>
+            <div class="service-text">Entertain</div>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">
+                <i class="fas fa-book"></i>
+            </div>
+            <div class="service-text">Learn</div>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="service-text">Donate</div>
+        </div>
+    </div>
+    
+    <div class="bottom-nav">
+        <div class="nav-item active">
+            <div class="nav-icon"><i class="fas fa-home"></i></div>
+            <div class="nav-text">Home</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-inbox"></i></div>
+            <div class="nav-text">Inbox</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-qrcode"></i></div>
+            <div class="nav-text">QR</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-receipt"></i></div>
+            <div class="nav-text">Transactions</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-user"></i></div>
+            <div class="nav-text">Profile</div>
+        </div>
+    </div>
+    
+    <!-- Withdrawal Page (Hidden by default) -->
+    <div class="withdrawal-page" id="withdrawalPage">
+        <div class="page-header">
+            <div class="back-button" onclick="hideWithdrawalPage()">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <div class="page-title">Withdraw Funds</div>
+        </div>
+        
+        <div class="withdrawal-icon">
+            <i class="fas fa-exclamation-circle"></i>
+        </div>
+        
+        <div class="withdrawal-message">
+            Withdrawal failed. Complete final payment to withdraw profit.
+        </div>
+        
+        <button class="back-btn" onclick="hideWithdrawalPage()">Back to Dashboard</button>
+    </div>
+
+    <script>
+        // Update time every minute
+        function updateTime() {
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('current-time').textContent = `${hours}:${minutes}`;
+        }
+        
+        // Show withdrawal page
+        function showWithdrawalPage() {
+            document.getElementById('withdrawalPage').style.display = 'flex';
+        }
+        
+        // Hide withdrawal page
+        function hideWithdrawalPage() {
+            document.getElementById('withdrawalPage').style.display = 'none';
+        }
+        
+        // Initial time update
+        updateTime();
+        
+        // Update time every minute
+        setInterval(updateTime, 60000);
+    </script>
+</body>
+</html>
